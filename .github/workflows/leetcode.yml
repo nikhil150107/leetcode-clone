@@ -1,0 +1,38 @@
+
+name: LeetCode Clone CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate HTML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML file
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          file = Path("index.html")
+
+          assert file.exists(), "index.html is missing!"
+
+          content = file.read_text(encoding="utf-8")
+
+          assert len(content.strip()) > 0, "index.html is empty!"
+          assert "<html" in content.lower(), "HTML tag missing!"
+          assert "</html>" in content.lower(), "Closing HTML tag missing!"
+
+          print("HTML file validation passed!")
+          PY
